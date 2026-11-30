@@ -5,7 +5,7 @@ import { faShoppingCart, faHome } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
 import "./Navigation.css";
 import CartDrawer from "../CartDrawer/CartDrawer";
-import TURKEY from "../../assets/turkey.png";
+import CT from "../../assets/ct.png";
 const Navigation = () => {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const { cartCount } = useContext(CartContext); // comes straight from context
@@ -14,8 +14,7 @@ const Navigation = () => {
     <>
     <div className="marquee">
       <div className="marquee-content">
-     ORDER TAMALES FOR YOUR THANKSGIVING DINNER TODAY, AUTHENTIC MEXICAN FLAVOR FOR BROOKHAVEN & ATLANTA NEIGHBORS!!!
-    
+    ORDER TAMALES FOR YOUR CHRISTMAS DINNER TODAY! ENJOY AUTHENTIC MEXICAN FLAVOR WITH RRICURA, SERVING OUR BROOKHAVEN & ATLANTA NEIGHBORS!!! 🎄🫔
       </div>
     </div>
       <div className="navigation">
@@ -24,10 +23,11 @@ const Navigation = () => {
            
         </Link>
           <img  style={{ width: "50px" }}
-                src={TURKEY}
+                src={CT}
                 alt=""
 
               />
+              
         <div className="icons-container">
           <Link to="/OnlineOrdering" className="nav-link order-link-text">
             ORDER ONLINE

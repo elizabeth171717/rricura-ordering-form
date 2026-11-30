@@ -4,7 +4,8 @@
   width: 100%;
   overflow: hidden;
   background-color: #000; /* change if you want */
-  color: gold;
+  color: rgb(250, 31, 31);
+  font-weight: bold;
   padding: 10px 0;
   white-space: nowrap;
 }

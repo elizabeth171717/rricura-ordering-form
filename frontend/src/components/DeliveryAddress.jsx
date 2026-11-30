@@ -51,7 +51,7 @@ export default function DeliveryForm({ onFeeCalculated }) {
   };
 
   const getDeliveryFee = async (updatedForm) => {
-    const fullAddress = `${updatedForm.street} ${updatedForm.apt}, ${updatedForm.city}, ${updatedForm.state} ${updatedForm.zip}`;
+const fullAddress = `${updatedForm.street}, ${updatedForm.city}, ${updatedForm.state} ${updatedForm.zip}`;
     console.log("📫 Full Address to send:", fullAddress);
     if (
       !updatedForm.street ||
@@ -66,7 +66,9 @@ export default function DeliveryForm({ onFeeCalculated }) {
       const res = await axios.post(
         `${BACKEND_URL}/api/${client}/delivery-fee`,
         {
-          address: fullAddress,
+       
+            address: fullAddress,
+    apt: updatedForm.apt.trim(),
         }
       );
 
@@ -95,7 +97,7 @@ export default function DeliveryForm({ onFeeCalculated }) {
         err.response.data.error
       ) {
         setErrorMessage(err.response.data.error); // 👈 Show this instead of alert
-      } else {
+      } else {    
         setErrorMessage("An unexpected error occurred. Please try again.");
       }
       setTimeout(() => {
