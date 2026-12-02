@@ -116,22 +116,20 @@ useEffect(() => {
 
   const interval = setInterval(() => {
     setCurrentIndex((prevIndex) =>
-      prevIndex === testimonials.length - 1
-        ? 0
-        : prevIndex + 1
+      (prevIndex + 1) % testimonials.length
     );
-  }, 5000);
+  }, 2000);
 
   return () => clearInterval(interval);
+
 }, [isPaused, testimonials.length]);
 
 const nextTestimonial = () => {
   setCurrentIndex((prevIndex) =>
-    prevIndex === testimonials.length - 1
-      ? 0
-      : prevIndex + 1
+    (prevIndex + 1) % testimonials.length
   );
 };
+
 
 const previousTestimonial = () => {
   setCurrentIndex((prevIndex) =>
@@ -177,8 +175,12 @@ useEffect(() => {
 
       <Navigation />
 
-      <div className="sections-container">
+      <div className="sections-container christmas-theme">
         <section className="contaniner hero-section">
+          {/* Christmas decorations */}
+<div className="christmas-lights" aria-hidden="true" />
+
+<div className="christmas-snow" aria-hidden="true" />
           <div className="text-container">
             <div className="icons-container">
               <a
@@ -239,14 +241,14 @@ useEffect(() => {
 </a>
             </div>
             <div className="hero-title">
-              <h1>Make your CHRISTMAS special with authentic homemade Mexican tamales from Rricura! 🎄❤️</h1>
+              <h1>Make your CHRISTMAS special with authentic homemade Mexican tamales!</h1>
             </div>
   <div className="hero-btn">
               
-              <Link to="/menu" className="home-btn">
+              <Link to="/menu" className="home-btn order-button">
                 MENU
               </Link>
-              <Link to="/OnlineOrdering" className="home-btn">
+              <Link to="/OnlineOrdering" className="home-btn order-button">
                 ORDER NOW
               </Link>
              
@@ -292,7 +294,26 @@ useEffect(() => {
         </section>{" "}
 
   
- 
+ <div className="christmas-banner">
+
+  <span className="christmas-eyebrow">
+    ✨ THE HOLIDAY SEASON IS HERE ✨
+  </span>
+
+  <h2>
+    Make Christmas Delicious!
+  </h2>
+
+  <p>
+    Bring your family together with authentic homemade
+    Mexican food from Rricura.
+  </p>
+
+  <div className="christmas-food-line">
+    🫔 TAMALES • MOLE • BARBACOA • CATERING
+  </div>
+
+</div>
 
      
 
@@ -422,14 +443,11 @@ useEffect(() => {
 
   </div>
 
-
-  <div
-    className="testimonial-slider"
-    onMouseEnter={() => setIsPaused(true)}
-    onMouseLeave={() => setIsPaused(false)}
-    onTouchStart={() => setIsPaused(true)}
-    onTouchEnd={() => setIsPaused(false)}
-  >
+<div
+  className="testimonial-slider"
+  onMouseEnter={() => setIsPaused(true)}
+  onMouseLeave={() => setIsPaused(false)}
+>
 
     <div
       className="testimonial-track"
@@ -485,22 +503,7 @@ useEffect(() => {
     </div>
 
 
-    <button
-      className="testimonial-arrow testimonial-prev"
-      aria-label="Previous testimonial"
-      onClick={previousTestimonial}
-    >
-      <i className="fa-solid fa-arrow-left"></i>
-    </button>
-
-
-    <button
-      className="testimonial-arrow testimonial-next"
-      aria-label="Next testimonial"
-      onClick={nextTestimonial}
-    >
-      <i className="fa-solid fa-arrow-right"></i>
-    </button>
+   
 
   </div>
 

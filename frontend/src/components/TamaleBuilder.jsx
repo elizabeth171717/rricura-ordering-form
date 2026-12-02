@@ -423,7 +423,17 @@ setShowPopup(true); // ✅ only runs if added
           <div className="step-popup">
             <div className="popup-card">
               <h3>Choose Wrapper</h3>
-
+<button
+  type="button"
+  onClick={() => {
+    setFilling(null);
+    setWrapper(null);
+    setSauce(null);
+    setActiveStep("filling");
+  }}
+>
+  ← Back
+</button>
               <div className="grid">
                 {wrappers.map((item) => (
                   <div
@@ -454,7 +464,12 @@ setShowPopup(true); // ✅ only runs if added
           <div className="step-popup">
             <div className="popup-card">
               <h3>Choose Sauce</h3>
-
+<button
+  type="button"
+  onClick={() => setActiveStep("wrapper")}
+>
+  ← Back
+</button>
               <div className="grid">
                 {sauces.map((item) => (
                   <div
