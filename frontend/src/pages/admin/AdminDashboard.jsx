@@ -1,165 +1,175 @@
+
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-
 import { BACKEND_URL } from "../../constants/constants";
-
+import "./AdminDashboard.css";
 const client = import.meta.env.VITE_CLIENT;
 
-const AdminDashboard = () => {
+function AdminDashboard() {
   const [orders, setOrders] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     const fetchOrders = async () => {
       try {
-        const res = await fetch(
-          `${BACKEND_URL}/api/${client}/orders`
-        );
+        const res = await fetch(`${BACKEND_URL}/api/${client}/orders`);
+
+        if (!res.ok) {
+          throw new Error("Unable to load orders");
+        }
 
         const data = await res.json();
-
-        setOrders(data);
+        setOrders(Array.isArray(data) ? data : []);
       } catch (err) {
-        console.error("Failed to fetch dashboard orders:", err);
+        console.error("Dashboard orders error:", err);
+        setError("Could not load dashboard orders.");
+      } finally {
+        setLoading(false);
       }
     };
 
     fetchOrders();
   }, []);
 
-  // ONLY PENDING ORDERS
   const pendingOrders = orders.filter(
     (order) => order.status === "Pending"
   );
 
+  const totalSales = orders.reduce(
+    (sum, order) => sum + Number(order.total || 0),
+    0
+  );
+
+  const uniqueCustomers = new Set(
+    orders
+      .map((order) => order.customerEmail?.toLowerCase())
+      .filter(Boolean)
+  ).size;
+
+  const totalItemsSold = orders.reduce(
+    (sum, order) =>
+      sum +
+      (order.items || []).reduce(
+        (itemSum, item) => itemSum + Number(item.quantity || 0),
+        0
+      ),
+    0
+  );
+
+  const averageOrder = orders.length
+    ? totalSales / orders.length
+    : 0;
+
+  const recentOrders = [...orders]
+    .sort(
+      (a, b) =>
+        new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
+    )
+    .slice(0, 5);
+
+  const formatMoney = (amount) =>
+    Number(amount || 0).toLocaleString("en-US", {
+      style: "currency",
+      currency: "USD",
+    });
+
   return (
-    <div
-      style={{
-        padding: "40px",
-        minHeight: "100vh",
-        background: "#111",
-        color: "white",
-      }}
-    >
-      <h1
-        style={{
-          fontSize: "3rem",
-          marginBottom: "30px",
-        }}
-      >
-        Rricura Admin Dashboard
-      </h1>
+    <div className="dashboard-container">
+      <h1 className="dashboard-title">Rricura Admin Dashboard</h1>
 
-      {/* ALERT */}
-      {pendingOrders.length > 0 ? (
-        <div
-          style={{
-            padding: "40px",
-            borderRadius: "25px",
-            background:
-              "linear-gradient(90deg, #ff0000, #ff7b00, #ffd000)",
-            animation: "pulse 1s infinite",
-            textAlign: "center",
-            boxShadow: "0 0 50px red",
-            marginBottom: "40px",
-            cursor: "pointer",
-          }}
+      {pendingOrders.length > 0 && (
+        <Link
+          to="/admin/orders"
+          className="new-order-alert"
         >
-          <h2
-            style={{
-              fontSize: "4rem",
-              margin: 0,
-              textShadow: "0 0 20px black",
-            }}
-          >
-            🚨 NEW ORDER ALERT 🚨
-          </h2>
+          🔔 NEW ORDER ALERT! You have {pendingOrders.length} pending
+          order(s). Click to view orders.
+        </Link>
+      )}
 
-          <p
-            style={{
-              fontSize: "2rem",
-              fontWeight: "bold",
-              marginTop: "20px",
-            }}
-          >
-            You have {pendingOrders.length} pending order
-            {pendingOrders.length > 1 ? "s" : ""}
-          </p>
+      {error && <p className="dashboard-error">{error}</p>}
+
+      <h2 className="dashboard-section-title">Business Overview</h2>
+
+      <div className="dashboard-stats">
+        <div className="dashboard-card">
+          <span>Total Orders</span>
+          <strong>{loading ? "..." : orders.length}</strong>
         </div>
+
+        <div className="dashboard-card">
+          <span>Total Sales</span>
+          <strong>{loading ? "..." : formatMoney(totalSales)}</strong>
+        </div>
+
+        <div className="dashboard-card">
+          <span>Pending Orders</span>
+          <strong>{loading ? "..." : pendingOrders.length}</strong>
+        </div>
+
+        <div className="dashboard-card">
+          <span>Customers</span>
+          <strong>{loading ? "..." : uniqueCustomers}</strong>
+        </div>
+      </div>
+
+      <h2 className="dashboard-section-title">Quick Actions</h2>
+
+      <div className="dashboard-actions">
+        <Link to="/admin/orders" className="dashboard-action">
+          📦 Manage Orders
+        </Link>
+      </div>
+
+      <h2 className="dashboard-section-title">Sales Snapshot</h2>
+
+      <div className="dashboard-stats">
+        <div className="dashboard-card">
+          <span>Items Sold</span>
+          <strong>{loading ? "..." : totalItemsSold}</strong>
+        </div>
+
+        <div className="dashboard-card">
+          <span>Average Order</span>
+          <strong>{loading ? "..." : formatMoney(averageOrder)}</strong>
+        </div>
+      </div>
+
+      <h2 className="dashboard-section-title">Recent Orders</h2>
+
+      {loading ? (
+        <p>Loading orders...</p>
+      ) : recentOrders.length === 0 ? (
+        <p>No orders yet.</p>
       ) : (
-        <div
-          style={{
-            padding: "30px",
-            borderRadius: "20px",
-            background: "#1e1e1e",
-            textAlign: "center",
-            marginBottom: "40px",
-          }}
-        >
-          <h2 style={{ fontSize: "2rem" }}>
-            ✅ No Pending Orders
-          </h2>
+        <div className="recent-orders">
+          {recentOrders.map((order) => (
+            <div
+              className="recent-order-row"
+              key={order._id || order.orderNumber}
+            >
+              <div>
+                <strong>#{order.orderNumber}</strong>
+                <span>{order.customerName}</span>
+              </div>
+
+              <div>
+                <strong>{formatMoney(order.total)}</strong>
+                <span className="order-status">
+                  {order.status}
+                </span>
+              </div>
+            </div>
+          ))}
         </div>
       )}
 
-      {/* NAV BUTTONS */}
-      <div>
-        <Link to="/admin/orders">
-          <button
-            style={{
-              padding: "20px 40px",
-              fontSize: "1.5rem",
-              cursor: "pointer",
-              borderRadius: "12px",
-              border: "none",
-            }}
-          >
-            View Orders
-          </button>
-        </Link>
-      </div>
-
-  {/* NAV BUTTONS */}
-      <div>
-        <Link to="/admin/mondaymenuselection">
-          <button
-            style={{
-              padding: "20px 40px",
-              fontSize: "1.5rem",
-              cursor: "pointer",
-              borderRadius: "12px",
-              border: "none",
-            }}
-          >
-           Monday Menu selection
-          </button>
-        </Link>
-      </div>
-
-
-
-      {/* ANIMATION */}
-      <style>
-        {`
-          @keyframes pulse {
-            0% {
-              transform: scale(1);
-              box-shadow: 0 0 20px red;
-            }
-
-            50% {
-              transform: scale(1.03);
-              box-shadow: 0 0 80px orange;
-            }
-
-            100% {
-              transform: scale(1);
-              box-shadow: 0 0 20px red;
-            }
-          }
-        `}
-      </style>
+      <Link to="/admin/orders" className="view-orders-btn">
+        View All Orders
+      </Link>
     </div>
   );
-};
+}
 
 export default AdminDashboard;

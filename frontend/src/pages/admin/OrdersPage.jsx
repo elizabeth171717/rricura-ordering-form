@@ -320,7 +320,7 @@ const handlePrint = (order) => {
 
       {/* Hidden Receipt for Printing */}
      <div style={{ display: "none" }}>
-  <div ref={receiptRef}>
+  <div ref={receiptRef}  className="printable-receipt">
     <Receipt
       order={orders.find((o) => o._id === selectedOrderId)}
     />
