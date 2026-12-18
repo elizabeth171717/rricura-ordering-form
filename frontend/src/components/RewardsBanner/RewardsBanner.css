@@ -1,0 +1,152 @@
+
+.rewards-banner {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  background: linear-gradient(135deg, #fff9ed, #f8ead5);
+  border: 1px solid #e8d2ad;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.rewards-banner-icon {
+  font-size: 3rem;
+}
+
+.rewards-banner-content {
+  flex: 1;
+}
+
+.rewards-banner-content h3 {
+  color: #8b2e22;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  margin: 0 0 0.5rem;
+}
+
+.rewards-banner-content h2 {
+  color: #33251d;
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+}
+
+.rewards-banner-content p {
+  color: #66564a;
+  line-height: 1.5;
+  margin: 0 0 1rem;
+}
+
+.rewards-banner-btn {
+  background: #8b2e22;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 0.8rem 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rewards-banner-btn:hover {
+  background: #702219;
+}
+
+.rewards-banner-content small {
+  display: block;
+  color: #76675b;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 600px) {
+  .rewards-banner {
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .rewards-banner-icon {
+    font-size: 2rem;
+  }
+
+  .rewards-banner-content h2 {
+    font-size: 1.05rem;
+  }
+}
+
+.rewards-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 15px;
+}
+
+.rewards-modal {
+  position: relative;
+  background: white;
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.rewards-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  border: none;
+  background: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.rewards-modal input {
+  width: 100%;
+  padding: 12px;
+  margin: 15px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.rewards-modal button:not(.rewards-modal-close) {
+  width: 100%;
+  padding: 12px;
+  background: #8b2e22;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.rewards-modal .rewards-modal-close {
+  position: absolute !important;
+  top: 10px !important;
+  right: 15px !important;
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  color: #333 !important;
+  border: none !important;
+  border-radius: 50% !important;
+  font-size: 28px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.rewards-error {
+  color: #c62828;
+  font-size: 14px;
+  margin: 8px 0;
+}

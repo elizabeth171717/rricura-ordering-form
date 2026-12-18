@@ -1,3 +1,5 @@
+import axios from "axios";
+import { BACKEND_URL } from "../constants/constants";
 import React, { useState, useEffect, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { stripePromise } from "../stripe";
@@ -9,11 +11,15 @@ import Footer from "../components/Footer/Footer";
 import DeliveryForm from "../components/DeliveryAddress";
 import Terms from "../components/Modal/Terms";
 import TipSelector from "../components/TipSelector";
+import VerificationModal from "../components/RewardsVerificationModal/RewardsVerificationModal";
+
 
 import { pushToDataLayer } from "../analytics/gtmEvents";
 import { CartContext } from "../Cartcontext/CartContext";
 import CustomerMessage from "../components/CustomerMessage";
 // Cart Context
+
+const client = import.meta.env.VITE_CLIENT;
 
 const Checkout = () => {
   const navigate = useNavigate();
@@ -38,9 +44,77 @@ const Checkout = () => {
 
 const [customerInfoTracked, setCustomerInfoTracked] = useState(false);
 const [datetimeTracked, setDatetimeTracked] = useState(false);
+// Rewards account and redemption selection
+  const [rewardsAccount, setRewardsAccount] = useState(null);
+  const [useRewards, setUseRewards] = useState(false);
+// Guest / Rewards member checkout
+const [isCheckingRewards, setIsCheckingRewards] = useState(true);
+const [checkoutMode, setCheckoutMode] = useState(null);
+const [showRewardsModal, setShowRewardsModal] = useState(false);
 
 
-  const taxRate = 0.08;
+
+const taxRate = 0.08;
+
+const availableRewards = Number(rewardsAccount?.rewardsBalance || 0);
+
+// Rewards cannot exceed the discounted food subtotal.
+const rewardsToApply = useRewards
+  ? Math.min(availableRewards, finalCartTotal)
+  : 0;
+
+const discountedSubtotal = finalCartTotal - rewardsToApply;
+
+const tax = finalCartTotal * taxRate;
+const deliveryFee = deliveryInfo?.fee || 0;
+
+const total =
+  discountedSubtotal + tax + deliveryFee + (selectedTip || 0);
+
+// Check whether the customer has a signed-in rewards session.
+useEffect(() => {
+  const loadRewardsAccount = async () => {
+    try {
+      const response = await axios.get(
+        `${BACKEND_URL}/api/${client}/rewards/me`,
+        { withCredentials: true }
+      );
+
+      setRewardsAccount(response.data);
+    } catch (error) {
+      setRewardsAccount(null);
+    } finally {
+      setIsCheckingRewards(false);
+    }
+  };
+
+  loadRewardsAccount();
+}, []);
+
+// Reload the rewards account after successful email verification.
+const handleRewardsVerified = async () => {
+  try {
+    const response = await axios.get(
+      `${BACKEND_URL}/api/${client}/rewards/me`,
+      { withCredentials: true }
+    );
+
+    setRewardsAccount(response.data);
+    setCheckoutMode("member");
+  } catch (error) {
+    console.error("Unable to load rewards account:", error);
+    setRewardsAccount(null);
+  }
+};
+
+
+// Automatically fill customer information for signed-in rewards members.
+useEffect(() => {
+  if (rewardsAccount) {
+    setCustomerName(rewardsAccount.customerName || "");
+    setCustomerEmail(rewardsAccount.customerEmail || "");
+  }
+}, [rewardsAccount]);
 
   useEffect(() => {
     stripePromise.then(() => {
@@ -49,9 +123,6 @@ const [datetimeTracked, setDatetimeTracked] = useState(false);
     window.scrollTo(0, 0);
   }, []);
 
-  const tax = finalCartTotal * taxRate;
-  const deliveryFee = deliveryInfo?.fee || 0;
-  const total = finalCartTotal + tax + deliveryFee + (selectedTip || 0);
 
  // ✅ GA4 checkout_customer_info
 useEffect(() => {
@@ -207,6 +278,10 @@ const now = new Date();
       : selectedTime,
       deliveryAddress: deliveryInfo,
       customerMessage: customerMessage,
+         // Rricura Rewards
+  useRewards,
+  rewardsRedeemed: rewardsToApply,
+  discountedSubtotal,
     };
 
 
@@ -312,7 +387,55 @@ useEffect(() => {
 
         <h2 className="page-title">CHECKOUT</h2>
 
-        <div className="form-container">
+{/* GUEST OR REWARDS MEMBER CHECKOUT */}
+
+{isCheckingRewards ? (
+  <p>Checking your rewards account...</p>
+) : !rewardsAccount && checkoutMode !== "guest" ? (
+  <div className="checkout-account-choice">
+    <h3>How would you like to check out?</h3>
+
+    <p>
+      Sign in or create a Rricura Rewards account to access your rewards.
+      You can also continue as a guest.
+    </p>
+
+    <div className="checkout-account-choice-buttons">
+      <button
+        type="button"
+        onClick={() => setCheckoutMode("guest")}
+      >
+        CHECKOUT AS GUEST
+      </button>
+
+      <button
+        type="button"
+        onClick={() => setShowRewardsModal(true)}
+      >
+        LOG IN / SIGN UP
+      </button>
+    </div>
+  </div>
+) : (
+  rewardsAccount && (
+    <div className="checkout-rewards-status">
+      <p>
+        Welcome back to Rricura Rewards!
+      </p>
+
+      <p>
+        Your rewards balance: $
+        {Number(rewardsAccount.rewardsBalance || 0).toFixed(2)}
+      </p>
+    </div>
+  )
+)}
+
+{/* SHOW REGULAR CHECKOUT AFTER GUEST SELECTION OR MEMBER SIGN-IN */}
+
+{!isCheckingRewards && (rewardsAccount || checkoutMode === "guest") && (
+  <div className="form-container">
+
           <div className="left-container">
             <div className="subtotal-summary">
               <h2>Order Summary 🤤</h2>
@@ -392,35 +515,85 @@ useEffect(() => {
 
             <DeliveryForm onFeeCalculated={handleFeeCalculated} />
 
-            <div className="price-breakdown">
-              <p>
-                <strong>Subtotal: ${finalCartTotal.toFixed(2)}</strong>
-              </p>
-              <p>
-                <strong>Tax: ${tax.toFixed(2)}</strong>
-              </p>
-              <p>
-                <strong>Delivery Fee: ${deliveryFee.toFixed(2)}</strong>
-              </p>
-              {selectedTip > 0 && (
-                <p>
-                  <strong>Tip: ${selectedTip.toFixed(2)}</strong>
-                </p>
-              )}
-              <h2>
-                <strong>Total: ${total.toFixed(2)}</strong>
-              </h2>
-              <br />
-              
-              <TipSelector
-                subtotal={finalCartTotal}
-                onTipChange={setSelectedTip}
-              />
-              <CustomerMessage
-                customerMessage={customerMessage}
-                setCustomerMessage={setCustomerMessage}
-              />
-            </div>
+         
+<div className="price-breakdown">
+  <p>
+    <strong>Subtotal: ${finalCartTotal.toFixed(2)}</strong>
+  </p>
+
+  {/* RRICURA REWARDS */}
+  {rewardsAccount && Number(rewardsAccount.rewardsBalance) > 0 && (
+    <div className="checkout-rewards-option">
+      <label>
+        <input
+          type="checkbox"
+          checked={useRewards}
+          onChange={(e) => setUseRewards(e.target.checked)}
+        />
+        {" "}Use my Rricura Rewards
+      </label>
+
+      <p>
+        Balance: $
+        {Number(rewardsAccount.rewardsBalance).toFixed(2)}
+      </p>
+
+      {useRewards && (
+        <p>
+          Your available rewards.
+        </p>
+      )}
+    </div>
+  )}
+
+  {/* REWARDS DEDUCTION */}
+  {useRewards && rewardsToApply > 0 && (
+    <p className="discount-msg" style={{ color: "green" }}>
+      <strong>
+        Rricura Rewards: -${rewardsToApply.toFixed(2)}
+      </strong>
+    </p>
+  )}
+
+  {useRewards && (
+    <p>
+      <strong>
+        Discounted Subtotal: ${discountedSubtotal.toFixed(2)}
+      </strong>
+    </p>
+  )}
+
+  <p>
+    <strong>Tax: ${tax.toFixed(2)}</strong>
+  </p>
+
+  <p>
+    <strong>Delivery Fee: ${deliveryFee.toFixed(2)}</strong>
+  </p>
+
+  {selectedTip > 0 && (
+    <p>
+      <strong>Tip: ${selectedTip.toFixed(2)}</strong>
+    </p>
+  )}
+
+  <h2>
+    <strong>Total: ${total.toFixed(2)}</strong>
+  </h2>
+
+  <br />
+
+  <TipSelector
+    subtotal={discountedSubtotal}
+    onTipChange={setSelectedTip}
+  />
+
+  <CustomerMessage
+    customerMessage={customerMessage}
+    setCustomerMessage={setCustomerMessage}
+  />
+</div>
+
 
             <div>
               <label>
@@ -449,9 +622,16 @@ useEffect(() => {
             </button>
           </div>
         </div>
+)}
 
         {showTerms && <Terms onClose={() => setShowTerms(false)} />}
       </form>
+
+       <VerificationModal
+        isOpen={showRewardsModal}
+        onClose={() => setShowRewardsModal(false)}
+        onVerified={handleRewardsVerified}
+      />
       <Footer />
     </div>
   );

@@ -18,6 +18,8 @@ import Wholesale from "./components/Wholesale/Wholesale";
 import Menu from "./components/Menu/Menu";
 import MondayTmaleSpecial from "./components/MondayTamaleSpecial/MondayTamaleSpecial";
 import DigitalMenu from "./components/DigitalMenu/DigitalMenu";
+import RewardsPage from "./pages/Rewards/RewardsPage";
+import CustomerRewardsPage from "./pages/Rewards/CustomerRewardsPage";
 // Sections (children)
 import TamaleBuilder from "./components/TamaleBuilder";
 import DrinkSection from "./components/DrinkSection";
@@ -42,8 +44,8 @@ function App() {
          <Route path="/monday-special" element={<MondayTmaleSpecial/>}/>
 <Route path="wholesale" element={<Wholesale/>}/>
 <Route path="/digitalmenu" element={<DigitalMenu/>}/>
-
-
+<Route path="/rewards" element={<RewardsPage/>}/>
+<Route path="/rewards/dashboard" element={<CustomerRewardsPage />} />
         {/* ADMIN */}
         <Route path="/admin/login" element={<AdminLogin />} />
 

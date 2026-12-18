@@ -1116,6 +1116,30 @@ right: -5px;
 }
 }
 
+
+.hero-rewards {
+  margin-top: 20px;
+  color: white;
+}
+
+.hero-rewards p {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.hero-rewards span {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.hero-rewards a {
+  color: white;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
 /******************************HOME PAGE ENDS*********************************/
 
 
@@ -1271,4 +1295,27 @@ gap: 1rem;
   justify-content: center;
   align-items: center;
   padding: 1rem;
+}
+
+.rewards-thankyou {
+  margin: 20px auto;
+  padding: 15px;
+  max-width: 300px;
+  background: #fff7ed;
+  border: 1px solid #f3c28b;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.rewards-thankyou h2 {
+  color: #9d0759;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.rewards-earned {
+  color: #287a43;
+  font-size: 30px;
+  font-weight: bold;
+  margin: 5px 0;
 }

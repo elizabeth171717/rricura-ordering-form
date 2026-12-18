@@ -1,7 +1,7 @@
 import React, { useState, useContext } from "react";
 import { CartContext } from "../../Cartcontext/CartContext";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faShoppingCart, faHome } from "@fortawesome/free-solid-svg-icons";
+import { faShoppingCart, faHome, faUser } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
 import "./Navigation.css";
 import CartDrawer from "../CartDrawer/CartDrawer";
@@ -22,7 +22,7 @@ const Navigation = () => {
           <img className="logo" src="/logo.png" alt="Logo" />
            
         </Link>
-          <img  style={{ width: "50px" }}
+          <img  style={{ width: "30px" }}
                 src={CT}
                 alt=""
 
@@ -36,6 +36,15 @@ const Navigation = () => {
           <Link to="/" className="nav-link">
             <FontAwesomeIcon icon={faHome} style={{ fontSize: "1.5rem" }} />
           </Link>
+
+          <Link
+  to="/rewards"
+  className="nav-link"
+  aria-label="Rricura Rewards"
+  title="Rricura Rewards"
+>
+  <FontAwesomeIcon icon={faUser} style={{ fontSize: "1.5rem" }} />
+</Link>
 
           <div
             className="nav-cart-link"

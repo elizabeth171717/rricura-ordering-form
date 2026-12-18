@@ -1,8 +1,9 @@
 
 import { Helmet } from "react-helmet";
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import Navigation from "../components/Navbar/Navigation";
+import RewardsVerificationModal from "../components/RewardsVerificationModal/RewardsVerificationModal";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTiktok } from "@fortawesome/free-brands-svg-icons";
 import { faFacebook } from "@fortawesome/free-brands-svg-icons";
@@ -31,11 +32,24 @@ import ImgGallery11 from "../assets/uncookedbarbacoa.jpg";
 import ImgGallery12 from "../assets/barbacoaplate.jpg";
 import ImgGallery13 from "../assets/barbacoabuffet.jpg";
 import { faTwitter } from "@fortawesome/free-brands-svg-icons";
+import RewardsBanner from "../components/RewardsBanner/RewardsBanner";
 import Footer from "../components/Footer/Footer";
 
 const HomePage = () => {
 const [currentIndex, setCurrentIndex] = useState(0);
 const [isPaused, setIsPaused] = useState(false);
+const location = useLocation();
+const navigate = useNavigate();
+
+
+useEffect(() => {
+  if (location.state?.openRewardsModal) {
+    setShowRewardsModal(true);
+
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+}, [location.state]);
+
 
 const testimonials = [
   {
@@ -143,6 +157,9 @@ const previousTestimonial = () => {
 
 const [showMobileOrder, setShowMobileOrder] = useState(false);
 
+const [showRewardsModal, setShowRewardsModal] = useState(false);
+
+
 useEffect(() => {
   const heroSection = document.querySelector(".hero-section");
 
@@ -162,6 +179,7 @@ useEffect(() => {
 
   return () => observer.disconnect();
 }, []);
+
 
   return (
     <div className="homepage">
@@ -241,7 +259,7 @@ useEffect(() => {
 </a>
             </div>
             <div className="hero-title">
-              <h1>Make your CHRISTMAS special with authentic homemade Mexican tamales!</h1>
+              <h1> Authentic Mexican Tamales!</h1>
             </div>
   <div className="hero-btn">
               
@@ -290,6 +308,9 @@ useEffect(() => {
     ))}
   </div>
 </div>
+<RewardsBanner
+  onVerifyClick={() => setShowRewardsModal(true)}
+/>
            </div>
         </section>{" "}
 
@@ -531,6 +552,13 @@ useEffect(() => {
 </section>
 
       </div>
+
+<RewardsVerificationModal
+  isOpen={showRewardsModal}
+  onClose={() => setShowRewardsModal(false)}
+  onVerified={() => navigate("/rewards/dashboard")}
+/>
+
        {showMobileOrder && (
         <Link
           to="/OnlineOrdering"

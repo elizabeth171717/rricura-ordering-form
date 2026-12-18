@@ -1,0 +1,93 @@
+
+.rewards-page {
+  min-height: 100vh;
+  background: #faf9f6;
+}
+
+.rewards-signin-container {
+  min-height: 75vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 1rem;
+}
+
+.rewards-signin-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 2.5rem 2rem;
+  background: #fff;
+  border: 1px solid #eae6df;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.rewards-signin-card h1 {
+  color: #842525;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin: 0 0 2.5rem;
+}
+
+.rewards-signin-card h2 {
+  color: #292929;
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.rewards-signin-card > p {
+  color: #777;
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+}
+
+.rewards-join-button,
+.rewards-view-button {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.rewards-join-button {
+  background: #842525;
+  color: #fff;
+  border: 1px solid #842525;
+  margin-bottom: 1rem;
+}
+
+.rewards-join-button:hover {
+  background: #681c1c;
+}
+
+.rewards-view-button {
+  background: #fff;
+  color: #842525;
+  border: 1px solid #842525;
+}
+
+.rewards-view-button:hover {
+  background: #faf3f3;
+}
+
+.rewards-secure-note {
+  margin-top: 2rem;
+  color: #888;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 480px) {
+  .rewards-signin-container {
+    padding: 2rem 1rem;
+  }
+
+  .rewards-signin-card {
+    padding: 2rem 1.3rem;
+  }
+}
