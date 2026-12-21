@@ -34,7 +34,7 @@ const Checkout = () => {
   const [selectedDate, setSelectedDate] = useState(null);
   const [selectedTime, setSelectedTime] = useState("");
   const [deliveryInfo, setDeliveryInfo] = useState(null);
-
+const [fulfillmentMethod, setFulfillmentMethod] = useState("delivery");
   const [showTerms, setShowTerms] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedTip, setSelectedTip] = useState(0);
@@ -66,8 +66,9 @@ const rewardsToApply = useRewards
 const discountedSubtotal = finalCartTotal - rewardsToApply;
 
 const tax = finalCartTotal * taxRate;
-const deliveryFee = deliveryInfo?.fee || 0;
 
+const deliveryFee =
+  fulfillmentMethod === "pickup" ? 0 : deliveryInfo?.fee || 0;
 const total =
   discountedSubtotal + tax + deliveryFee + (selectedTip || 0);
 
@@ -228,17 +229,17 @@ useEffect(() => {
     e.preventDefault();
     if (isSubmitting) return;
 
-    if (
-      !customerName ||
-      !customerEmail ||
-      !customerPhone ||
-      !selectedDate ||
-      !selectedTime ||
-      !deliveryInfo
-    ) {
-      alert("Please fill in all fields.");
-      return;
-    }
+   if (
+  !customerName ||
+  !customerEmail ||
+  !customerPhone ||
+  !selectedDate ||
+  !selectedTime ||
+  (fulfillmentMethod === "delivery" && !deliveryInfo)
+) {
+  alert("Please fill in all fields.");
+  return;
+}
 
     if (cartItems.length === 0) {
       alert("Your cart is empty.");
@@ -267,6 +268,7 @@ const now = new Date();
       customerEmail,
       customerPhone,
      orderType,
+     fulfillmentMethod,
       deliveryDate:
     orderType === "monday"
       ? now.toDateString()
@@ -276,7 +278,8 @@ const now = new Date();
     orderType === "monday"
       ? now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
       : selectedTime,
-      deliveryAddress: deliveryInfo,
+      deliveryAddress:
+  fulfillmentMethod === "delivery" ? deliveryInfo : null,
       customerMessage: customerMessage,
          // Rricura Rewards
   useRewards,
@@ -437,6 +440,30 @@ useEffect(() => {
   <div className="form-container">
 
           <div className="left-container">
+            {/* DELIVERY OR PICKUP SELECTION */}
+<div className="fulfillment-selection">
+  <h3>How would you like to receive your order?</h3>
+
+  <button
+    type="button"
+    onClick={() => {
+      setFulfillmentMethod("delivery");
+      setDeliveryInfo(null);
+    }}
+  >
+    Delivery
+  </button>
+
+  <button
+    type="button"
+    onClick={() => {
+      setFulfillmentMethod("pickup");
+      setDeliveryInfo({ fee: 0 });
+    }}
+  >
+    Free Pickup
+  </button>
+</div>
             <div className="subtotal-summary">
               <h2>Order Summary 🤤</h2>
               {cartItems.map((item, i) => (
@@ -513,15 +540,20 @@ useEffect(() => {
     </div>
   )}
 
-            <DeliveryForm onFeeCalculated={handleFeeCalculated} />
+     {fulfillmentMethod === "delivery" ? (
+  <DeliveryForm onFeeCalculated={handleFeeCalculated} />
+) : (
+  <div className="pickup-info">
+    <h3>Free Pickup</h3>
+    <p style={{ color: "var(--brand-primary)", fontWeight: "bold",border: "1px solid var(--brand-primary)", padding: "10px", borderRadius: "5px" , backgroundColor: "yellow"}}>
+      3446 Buford Hwy , Brookhaven, GA 30329
+    </p>
+  </div>
+)}
 
          
 <div className="price-breakdown">
-  <p>
-    <strong>Subtotal: ${finalCartTotal.toFixed(2)}</strong>
-  </p>
-
-  {/* RRICURA REWARDS */}
+    {/* RRICURA REWARDS */}
   {rewardsAccount && Number(rewardsAccount.rewardsBalance) > 0 && (
     <div className="checkout-rewards-option">
       <label>
@@ -546,6 +578,11 @@ useEffect(() => {
     </div>
   )}
 
+  <p>
+    <strong>Subtotal: ${finalCartTotal.toFixed(2)}</strong>
+  </p>
+
+
   {/* REWARDS DEDUCTION */}
   {useRewards && rewardsToApply > 0 && (
     <p className="discount-msg" style={{ color: "green" }}>
@@ -568,8 +605,15 @@ useEffect(() => {
   </p>
 
   <p>
-    <strong>Delivery Fee: ${deliveryFee.toFixed(2)}</strong>
-  </p>
+  <strong>
+    Delivery Fee:{" "}
+    {fulfillmentMethod === "pickup"
+      ? "$0.00"
+      : deliveryInfo?.fee != null
+      ? `$${deliveryInfo.fee.toFixed(2)}`
+      : "To be calculated"}
+  </strong>
+</p>
 
   {selectedTip > 0 && (
     <p>

@@ -214,8 +214,8 @@
 .marquee {
   width: 100%;
   overflow: hidden;
-  background-color: #000; /* change if you want */
-  color: rgb(250, 31, 31);
+ border-bottom: 2px solid var(--brand-primary); /* change if you want */
+  color: var(--brand-primary);
   font-weight: bold;
   padding: 10px 0;
   white-space: nowrap;
