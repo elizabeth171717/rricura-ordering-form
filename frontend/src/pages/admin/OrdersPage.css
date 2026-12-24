@@ -61,13 +61,11 @@ flex-direction: row;
 }
 
 .order-row:hover {
-  background-color: #f5f5f5;
+
   cursor: pointer;
 }
 
-.expanded-row td {
-  background-color: #f9f9f9;
-}
+
 
 .print-button {
   background-color: #007bff;
@@ -84,7 +82,7 @@ flex-direction: row;
 
 
 .order-row:hover {
-  background-color: #f9fafb;
+  background-color: var(--primary-color);
   cursor: pointer;
 }
 
