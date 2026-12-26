@@ -215,10 +215,11 @@
   width: 100%;
   overflow: hidden;
  border-bottom: 2px solid var(--brand-primary); /* change if you want */
-  color: var(--brand-primary);
+  color: gold;
   font-weight: bold;
   padding: 10px 0;
   white-space: nowrap;
+  background: black;
 }
 
 .marquee-content {
