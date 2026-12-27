@@ -1,194 +1,197 @@
-
-.customer-rewards-page {
-  min-height: 100vh;
-  background: #faf9f6;
-  color: #292929;
+.customer-rewards-container{
+  padding: .50rem;
 }
 
-.customer-rewards-container {
-  width: min(1000px, 90%);
-  margin: 0 auto;
-  padding: 3rem 0;
+.customer-rewards-summary{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  width: 100%;
+  gap: 0.25rem;
+margin:1rem 0;
 }
 
-.customer-rewards-heading {
+.available-rewards {
+text-decoration: underline;
+}
+
+.customer-rewards-stat{
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+flex:1;
+  background: #f5f5f5;
+}
+.customer-rewards-transaction {
+  padding: 22px 0;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.customer-rewards-transaction-main {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 2rem;
+  align-items: flex-start;
+  gap: 20px;
 }
 
-.customer-rewards-eyebrow {
-  color: #842525;
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 2px;
+.customer-rewards-order-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
 }
 
-.customer-rewards-heading h1 {
-  font-size: 2.2rem;
-  margin: 0.4rem 0;
-}
-
-.customer-rewards-heading p:last-child {
-  color: #777;
+.customer-rewards-order-info h3 {
   margin: 0;
 }
 
-.customer-rewards-signout {
-  background: transparent;
-  border: 1px solid #842525;
-  color: #842525;
-  border-radius: 5px;
-  padding: 0.7rem 1rem;
-  font-weight: 700;
+.customer-rewards-order-info span {
+  color: #666;
+}
+
+.customer-rewards-order-info > strong {
+  font-weight: 600;
+}
+
+.customer-rewards-details-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-top: 4px;
+  color: #9D0759;
+  font: inherit;
+  font-weight: 600;
   cursor: pointer;
+  text-align: left;
+  text-decoration: underline;
+  box-shadow: none;
 }
 
-.customer-rewards-balance {
-  background: #842525;
-  color: #fff;
-  padding: 2.5rem;
-  border-radius: 12px;
-  text-align: center;
-  margin-bottom: 1.5rem;
+.customer-rewards-details-toggle:hover {
+  background: none;
+ box-shadow: none;
 }
 
-.customer-rewards-balance p {
-  font-size: 0.85rem;
+.customer-rewards-earned {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  flex-shrink: 0;
+  gap: 4px;
+}
+
+.customer-rewards-earned strong {
+  color: #168342;
+  font-size: 30px;
   font-weight: 700;
-  letter-spacing: 2px;
-  margin: 0;
 }
 
-.customer-rewards-balance h2 {
-  font-size: 3.5rem;
-  margin: 0.8rem 0;
+.customer-rewards-earned span {
+  font-weight: 600;
 }
 
-.customer-rewards-balance span {
-  font-size: 0.9rem;
-  opacity: 0.9;
-}
-
-.customer-rewards-summary {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.2rem;
-  margin-bottom: 3rem;
-}
-
-.customer-rewards-stat {
-  background: #fff;
-  border: 1px solid #eee8df;
+.customer-rewards-order-details {
+  margin-top: 22px;
+  padding: 20px;
+  background: #faf7f9;
   border-radius: 10px;
-  padding: 1.5rem;
 }
 
-.customer-rewards-stat p {
-  color: #777;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 1px;
+.customer-rewards-order-details h4 {
+  margin: 0 0 10px;
+  font-size: 18px;
 }
 
-.customer-rewards-stat h3 {
-  color: #842525;
-  font-size: 1.8rem;
-  margin: 0.6rem 0 0;
+.customer-rewards-order-number {
+  color: #666;
+  font-size: 13px;
+  margin-bottom: 18px;
 }
 
-.customer-rewards-activity {
-  margin-bottom: 2rem;
+.customer-rewards-order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e5dfe3;
 }
 
-.customer-rewards-activity-heading {
+.customer-rewards-order-item {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
+  gap: 15px;
 }
 
-.customer-rewards-activity-heading h2 {
-  font-size: 1.4rem;
-}
-
-.customer-rewards-activity-heading span {
-  color: #888;
-  font-size: 0.85rem;
-}
-
-.customer-rewards-empty {
-  background: #fff;
-  border: 1px solid #eee8df;
-  border-radius: 10px;
-  padding: 3rem 1rem;
-  text-align: center;
-}
-
-.customer-rewards-empty-icon {
-  font-size: 2.5rem;
-}
-
-.customer-rewards-empty h3 {
-  margin: 1rem 0 0.5rem;
-}
-
-.customer-rewards-empty p {
-  color: #777;
-  font-size: 0.9rem;
-}
-
-.customer-rewards-footer {
+.customer-rewards-order-item > div {
   display: flex;
-  justify-content: center;
-  gap: 1.5rem;
-  margin-top: 3rem;
+  flex-direction: column;
+  gap: 4px;
 }
 
-.customer-rewards-footer a {
-  color: #842525;
-  font-weight: 700;
-  text-decoration: none;
-  font-size: 0.85rem;
+.customer-rewards-order-item span {
+  color: #666;
+  font-size: 13px;
 }
 
-@media (max-width: 600px) {
-  .customer-rewards-container {
-    padding: 2rem 0;
+.customer-rewards-order-item > strong {
+  white-space: nowrap;
+}
+
+.customer-rewards-order-totals {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
+}
+
+.customer-rewards-order-totals > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.customer-rewards-order-final-total {
+  border-top: 1px solid #e5dfe3;
+  padding-top: 14px;
+  margin-top: 5px;
+  font-size: 17px;
+}
+
+.customer-rewards-order-delivery {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #e5dfe3;
+}
+
+.customer-rewards-order-delivery p {
+  margin: 7px 0;
+  line-height: 1.5;
+}
+
+.customer-rewards-redeemed {
+  color: #168342;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .customer-rewards-transaction-main {
+    gap: 12px;
   }
 
-  .customer-rewards-heading h1 {
-    font-size: 1.8rem;
+  .customer-rewards-earned strong {
+    font-size: 23px;
   }
 
-  .customer-rewards-balance {
-    padding: 2rem 1rem;
+  .customer-rewards-order-details {
+    padding: 14px;
   }
-
-  .customer-rewards-balance h2 {
-    font-size: 2.8rem;
-  }
-
-  .customer-rewards-summary {
-    gap: 0.7rem;
-  }
-
-  .customer-rewards-stat {
-    padding: 1rem;
-  }
-
-  .customer-rewards-stat h3 {
-    font-size: 1.4rem;
-  }
-
-  .customer-rewards-activity-heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
+}
 
   .customer-rewards-footer {
-    flex-direction: column;
+ display: flex;flex-direction: column;
+    gap: 10px;
     align-items: center;
   }
-}
